@@ -1,0 +1,191 @@
+<!doctype html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c0b0d;
+    color: #eee8e5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 25px;
+    width: 100%;
+}
+
+.stars {
+    color: #8d656b;
+    letter-spacing: 12px;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #a18b8b;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 13px;
+    color: #817779;
+    letter-spacing: 2px;
+    margin-bottom: 55px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: clamp(15px, 4vw, 55px);
+    flex-wrap: wrap;
+}
+
+.number {
+    font-size: clamp(35px, 7vw, 60px);
+    font-weight: normal;
+    color: #eee8e5;
+}
+
+.label {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #987b80;
+    margin-top: 12px;
+}
+
+.date {
+    margin-top: 55px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #a18b8b;
+}
+
+.heart {
+    margin-top: 35px;
+    color: #92515d;
+    font-size: 17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="stars">★⊹₊⋆꒰ა☆໒꒱₊˚✰</div>
+
+    <div class="subtitle">DISNEY<i>!!!</i></div>
+
+    <div class="description">
+        countdown..
+    </div>
+
+    <div class="countdown">
+
+        <div>
+            <div class="number" id="days">00</div>
+            <div class="label">DAYS</div>
+        </div>
+
+        <div>
+            <div class="number" id="hours">00</div>
+            <div class="label">HOURS</div>
+        </div>
+
+        <div>
+            <div class="number" id="minutes">00</div>
+            <div class="label">MINUTES</div>
+        </div>
+
+        <div>
+            <div class="number" id="seconds">00</div>
+            <div class="label">SECONDS</div>
+        </div>
+
+    </div>
+
+    <div class="date">
+        14 JANUARY 2027 · 05:00 AM
+    </div>
+
+    <div class="heart">♡</div>
+
+</div>
+
+<script>
+
+const targetDate = new Date(
+    "2027-01-14T05:00:00+01:00"
+).getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.querySelector(".container").innerHTML =
+            "<h1>It's time. ♡</h1>";
+        return;
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (distance / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (distance / 1000) % 60
+    );
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
