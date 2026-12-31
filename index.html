@@ -14,6 +14,14 @@
     box-sizing: border-box;
 }
 
+.total-seconds {
+    margin-top: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #817779;
+}
+    
 body {
     background: #0c0b0d;
     color: #eee8e5;
@@ -140,6 +148,10 @@ h1 {
 
 </div>
 
+    <div class="total-seconds">
+    <span id="totalSeconds">0</span> seconds remaining
+</div>
+    
 <script>
 
 const targetDate = new Date(
@@ -185,6 +197,12 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+document.getElementById("totalSeconds").textContent =
+    Math.floor(distance / 1000).toLocaleString("en-US");
+    
 </script>
 
 </body>
