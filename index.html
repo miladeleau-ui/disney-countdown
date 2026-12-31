@@ -1,17 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Disney Countdown ♡</title>
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-    
+
 body {
     background: #0c0b0d;
     color: #eee8e5;
@@ -20,13 +24,17 @@ body {
     align-items: center;
     justify-content: center;
     font-family: Georgia, serif;
-    overflow: hidden;
 }
 
 .container {
-    text-align: center;
-    padding: 25px;
     width: 100%;
+    max-width: 700px;
+    padding: 25px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .stars {
@@ -34,6 +42,7 @@ body {
     letter-spacing: 12px;
     font-size: 15px;
     margin-bottom: 35px;
+    width: 100%;
 }
 
 .subtitle {
@@ -41,13 +50,6 @@ body {
     letter-spacing: 6px;
     color: #a18b8b;
     margin-bottom: 22px;
-}
-
-h1 {
-    font-size: clamp(35px, 7vw, 65px);
-    font-weight: normal;
-    font-style: italic;
-    margin-bottom: 15px;
 }
 
 .description {
@@ -60,8 +62,10 @@ h1 {
 .countdown {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: clamp(15px, 4vw, 55px);
     flex-wrap: wrap;
+    width: 100%;
 }
 
 .number {
@@ -83,6 +87,7 @@ h1 {
     font-size: 12px;
     letter-spacing: 4px;
     color: #a18b8b;
+    width: 100%;
 }
 
 .heart {
@@ -146,13 +151,13 @@ h1 {
     </div>
 
     <div class="heart">♡</div>
-    
+
     <div class="total-seconds">
         <span id="totalSeconds">0</span> seconds remaining
     </div>
-    
-    </div>
-    
+
+</div>
+
 <script>
 
 const targetDate = new Date(
@@ -161,7 +166,7 @@ const targetDate = new Date(
 
 function updateCountdown() {
 
-    const now = new Date().getTime();
+    const now = Date.now();
     const distance = targetDate - now;
 
     if (distance <= 0) {
@@ -187,10 +192,13 @@ function updateCountdown() {
     );
 
     document.getElementById("days").textContent = days;
+
     document.getElementById("hours").textContent =
         String(hours).padStart(2, "0");
+
     document.getElementById("minutes").textContent =
         String(minutes).padStart(2, "0");
+
     document.getElementById("seconds").textContent =
         String(seconds).padStart(2, "0");
 
@@ -199,8 +207,9 @@ function updateCountdown() {
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
-    
+
 </script>
 
 </body>
